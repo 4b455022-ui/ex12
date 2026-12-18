@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JGD GMOD 卡密商城－訂購單</title>
+<!-- Font Awesome 4 圖示 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: "微軟正黑體", "Microsoft JhengHei", sans-serif;
+  background-color: #f4f4f8;
+}
+h1 {
+  text-align: center;
+  color: #1f2a44;
+  margin: 30px 0 5px 0;
+}
+h1 .fa { color: #e63946; }
+.slogan {
+  text-align: center;
+  color: #666;
+  margin: 0 0 20px 0;
+}
+.slogan .fa { color: #ffb703; }
+
+/* 表格：框線、在視窗中居中 */
+table {
+  margin: 0 auto;
+  border-collapse: collapse;
+  background-color: white;
+}
+caption {
+  font-size: 24px;
+  font-weight: bold;
+  padding: 10px;
+  color: #1f2a44;
+}
+th, td {
+  border: 2px solid #1f2a44;
+  padding: 8px 12px;
+  text-align: center;
+}
+/* 標題列：不同底色、文字居中 */
+th {
+  background-color: #1f2a44;
+  color: white;
+  font-size: 18px;
+}
+td p { margin: 0; }
+/* 金額前加人民幣符號 ¥（用 CSS 加，不影響計算） */
+p[id^="p"]::before, p[id^="s"]::before, #total::before { content: "¥ "; }
+.currency { font-size: 14px; color: #666; text-align: right; margin: 5px 0 0 0; }
+/* 所有圖片相同大小 */
+td img {
+  width: 240px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+input[type=number] {
+  width: 70px;
+  font-size: 18px;
+  text-align: center;
+}
+.total-row td {
+  background-color: #fff3c4;
+  font-size: 20px;
+  font-weight: bold;
+}
+.total-row .fa { color: #e63946; }
+
+/* 存檔送出按鈕：字大、漂亮底色 */
+.btn-area {
+  text-align: center;
+  margin: 25px 0 35px 0;
+}
+.btn-send {
+  font-size: 26px;
+  font-weight: bold;
+  color: white;
+  padding: 12px 40px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #e63946, #ffb703);
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+.btn-send:hover { opacity: 0.85; }
+
+/* 頁尾：不同底色、學號姓名 */
+footer {
+  background-color: #1f2a44;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 16px;
+}
+footer .fa { color: #ffb703; }
+</style>
+</head>
+<body>
+
+<h1><i class="fa fa-gamepad"></i> JGD GMOD 卡密商城 <i class="fa fa-key"></i></h1>
+<p class="slogan"><i class="fa fa-star"></i> 自動發卡・付款後立即取得卡密・遊戲內輸入即可開通 <i class="fa fa-star"></i></p>
+
+<form>
+<table>
+<caption><i class="fa fa-shopping-cart"></i> 訂購單</caption>
+<tr>
+  <th>品名</th><th>圖片</th><th>單價</th><th>數量</th><th>小計</th>
+</tr>
+<tr>
+  <td>越獄模式<br>VIP 月卡</td>
+  <td><img src="img/mode1.jpg" alt="越獄模式遊戲畫面"></td>
+  <td><p id="p1">25</p></td>
+  <td><input id="q1" name="q1" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+  <td><p id="s1">0</p></td>
+</tr>
+<tr>
+  <td>霍格華茲學校<br>VIP 月卡</td>
+  <td><img src="img/mode2.jpg" alt="霍格華茲學校模式遊戲畫面"></td>
+  <td><p id="p2">30</p></td>
+  <td><input id="q2" name="q2" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+  <td><p id="s2">0</p></td>
+</tr>
+<tr>
+  <td>SlashCo 模式<br>VIP 月卡</td>
+  <td><img src="img/mode3.jpg" alt="SlashCo 模式遊戲畫面"></td>
+  <td><p id="p3">35</p></td>
+  <td><input id="q3" name="q3" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+  <td><p id="s3">0</p></td>
+</tr>
+<tr>
+  <td>JGD 全模式<br>通行證（季卡）</td>
+  <td><img src="img/mode_all.jpg" alt="JGD 全模式"></td>
+  <td><p id="p4">199</p></td>
+  <td><input id="q4" name="q4" type="number" min="0" max="999" value="0" onchange="calc();" oninput="calc();"></td>
+  <td><p id="s4">0</p></td>
+</tr>
+<tr class="total-row">
+  <td><i class="fa fa-calculator"></i> 合計</td><td colspan="3"></td><td><p id="total">0</p></td>
+</tr>
+</table>
+<p class="currency" style="text-align:center;"><i class="fa fa-jpy"></i> 幣別：人民幣（RMB）</p>
+
+<div class="btn-area">
+  <button type="submit" class="btn-send"><i class="fa fa-paper-plane"></i> 存檔送出</button>
+</div>
+</form>
+
+<footer>
+  <i class="fa fa-user-circle"></i> 4B455022 王偉　｜　南臺科技大學 電商二甲 <i class="fa fa-heart"></i>
+</footer>
+
+<script>
+function calc()
+  {
+  let total = 0;
+
+  for (let i = 1; i <= 4; i++)
+    {
+    // 取得單價及數量
+    let price    = Number(document.getElementById("p" + i).innerText);
+    let qBox     = document.getElementById("q" + i);
+    let quantity = Number(qBox.value);
+
+    // 數量限制在 0～999
+    if (quantity < 0)   { quantity = 0;   qBox.value = 0; }
+    if (quantity > 999) { quantity = 999; qBox.value = 999; }
+
+    // 計算小計及總計
+    let subtotal = price * quantity;
+    total = total + subtotal;
+
+    // 顯示小計
+    document.getElementById("s" + i).innerText = subtotal;
+    }
+
+  // 顯示總計
+  document.getElementById("total").innerText = total;
+  }
+</script>
+
+</body>
+</html>
